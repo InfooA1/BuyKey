@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INFO A1 — Beli Key Langsung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #060913;
+      --bg-1: #0b1020;
+      --surface: rgba(16, 23, 42, 0.78);
+      --surface-2: rgba(24, 34, 62, 0.86);
+      --surface-3: rgba(30, 42, 76, 0.92);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(96, 165, 250, 0.55);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --blue-bright: #60a5fa;
+      --cyan: #22d3ee;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --shadow-card: 0 24px 60px -15px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --shadow-glow: 0 0 0 1px rgba(96, 165, 250, 0.35), 0 12px 32px -6px rgba(37, 99, 235, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(59, 130, 246, 0.28), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 90% 15%, rgba(34, 211, 238, 0.12), transparent 60%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .wrap {
+      max-width: 470px;
+      margin: 0 auto;
+      padding: 22px 16px 48px;
+    }
+
+    .hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      margin-bottom: 6px;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 15px;
+      background: rgba(11, 17, 34, 0.85);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab.active {
+      color: #fff;
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.28), rgba(37, 99, 235, 0.18));
+      border-color: rgba(96, 165, 250, 0.45);
+      box-shadow: 0 6px 18px -6px rgba(37, 99, 235, 0.65);
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.45), transparent);
+      pointer-events: none;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sec-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .sec-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #bfdbfe;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+    }
+
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .pkg {
+      position: relative;
+      background: linear-gradient(180deg, var(--surface-2), rgba(15, 23, 42, 0.92));
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 8px 13px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .pkg:hover {
+      transform: translateY(-2px);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .pkg.active {
+      border-color: var(--blue-bright);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(96, 165, 250, 0.28), transparent 70%),
+        linear-gradient(180deg, rgba(37, 99, 235, 0.32), rgba(15, 23, 42, 0.96));
+      box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.3), 0 12px 26px -10px rgba(37, 99, 235, 0.75);
+    }
+
+    .pkg .dur {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .pkg .price {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #93c5fd;
+      margin-top: 5px;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin: 12px 0 6px;
+    }
+
+    .req { color: #f87171; font-weight: 800; }
+
+    input {
+      width: 100%;
+      background: rgba(6, 10, 22, 0.85);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 12.5px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    input:focus {
+      border-color: var(--blue-bright);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22), inset 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    input.err {
+      border-color: var(--err);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+    }
+
+    .err-msg {
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 8px;
+      min-height: 16px;
+    }
+
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 13.5px 16px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 45%, #1d4ed8 100%);
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.14s ease, filter 0.16s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11.5px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.65);
+      cursor: pointer;
+      margin-top: 9px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.75);
+    }
+
+    .btn-mini {
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      background: rgba(37, 99, 235, 0.2);
+      color: #dbeafe;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+
+    .qr-wrap {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 12px 0 14px;
+      box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .qr-wrap img {
+      max-width: 235px;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .summary-box {
+      background: rgba(8, 13, 27, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 4px 13px;
+      margin-bottom: 12px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.16);
+      font-size: 13px;
+    }
+
+    .row:last-child { border-bottom: 0; }
+    .row > span:first-child { color: var(--muted); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .b-pending {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      box-shadow: 0 0 18px -4px rgba(245, 158, 11, 0.45);
+    }
+
+    .b-selesai {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      box-shadow: 0 0 18px -4px rgba(34, 197, 94, 0.45);
+    }
+
+    .b-ditolak {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .key-box {
+      background: linear-gradient(180deg, rgba(20, 83, 45, 0.35), rgba(6, 15, 12, 0.9));
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-top: 12px;
+      display: none;
+      box-shadow: 0 12px 28px -12px rgba(34, 197, 94, 0.45);
+    }
+
+    .key-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: #86efac;
+      word-break: break-all;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.95);
+      color: #f8fafc;
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 99;
+    }
+
+    .toast.show { opacity: 1; }
+    .hide { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hdr">
+      <div>
+        <div class="brand-badge"><span class="brand-dot"></span>Instant Access</div>
+        <div class="title">INFO A1 — BUY KEY</div>
+        <div class="sub">Pembelian langsung via QRIS &bull; Verifikasi otomatis</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" id="tabBeli" onclick="switchTab('beli')">Beli Key</button>
+      <button class="tab" id="tabCek" onclick="switchTab('cek')">Cek Status</button>
+    </div>
+
+    <!-- TAB BELI: STEP 1 -->
+    <div class="card" id="step1">
+      <div class="sec-head">
+        <div class="sec-title">1. Pilih Paket Durasi</div>
+        <span class="sec-pill">1 HP 1 Kunci</span>
+      </div>
+
+      <div class="pkg-grid" id="pkgGrid">
+        <div class="pkg active" data-label="6 jam" data-jam="6" data-harga="6000" onclick="pickPkg(this)">
+          <div class="dur">6 Jam</div>
+          <div class="price">Rp 6.000</div>
+        </div>
+        <div class="pkg" data-label="3 hari" data-jam="72" data-harga="12000" onclick="pickPkg(this)">
+          <div class="dur">3 Hari</div>
+          <div class="price">Rp 12.000</div>
+        </div>
+        <div class="pkg" data-label="7 hari" data-jam="168" data-harga="25000" onclick="pickPkg(this)">
+          <div class="dur">7 Hari</div>
+          <div class="price">Rp 25.000</div>
+        </div>
+      </div>
+
+      <label>Nama / Panggilan <span class="req">*</span></label>
+      <input id="namaInput" type="text" placeholder="Contoh: Raka" autocomplete="name" />
+
+      <label>No. WhatsApp / Telepon (Opsional)</label>
+      <input id="waInput" type="tel" placeholder="Contoh: 081234567890" autocomplete="tel" />
+
+      <div class="err-msg" id="formErr"></div>
+      <button class="btn" onclick="goStep2()">Lanjut Pembayaran &rarr;</button>
+    </div>
+
+    <!-- TAB BELI: STEP 2 (QRIS) -->
+    <div class="card hide" id="step2">
+      <div class="sec-head">
+        <div class="sec-title">2. Scan QRIS &amp; Transfer</div>
+        <span class="sec-pill">Kode Unik</span>
+      </div>
+
+      <div class="qr-wrap">
+        <img id="qrisImg" alt="QRIS Pembayaran" />
+      </div>
+
+      <div class="summary-box">
+        <div class="row"><span>Kode Order</span><strong id="s2Kode">-</strong></div>
+        <div class="row"><span>Nama</span><span id="s2Nama">-</span></div>
+        <div class="row"><span>No. WA</span><span id="s2Wa">-</span></div>
+        <div class="row"><span>Paket</span><span id="s2Paket">-</span></div>
+        <div class="row"><span>Harga Dasar</span><span id="s2Harga">-</span></div>
+        <div class="row"><span>Kode Unik</span><span id="s2Unik">-</span></div>
+        <div class="row">
+          <span>Total Transfer</span>
+          <span>
+            <strong id="s2Total" style="color:#60a5fa;font-size:15px;">-</strong>
+            <button class="btn-mini" onclick="copyText(currentOrder?.total_bayar, 'Total bayar disalin')">Salin</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="err-msg" id="step2Err"></div>
+      <button class="btn" id="btnSubmitOrder" onclick="submitOrder()">Sudah Bayar / Request Key</button>
+      <button class="btn-ghost" onclick="backStep1()">&larr; Ganti Paket</button>
+    </div>
+
+    <!-- TAB BELI: STEP 3 (PENDING / HASIL) -->
+    <div class="card hide" id="step3">
+      <div class="sec-head">
+        <div class="sec-title">Status Pesanan</div>
+        <span class="badge b-pending" id="s3Badge">PENDING</span>
+      </div>
+
+      <div class="summary-box">
+        <div class="row">
+          <span>Kode Order</span>
+          <span>
+            <strong id="s3Kode">-</strong>
+            <button class="btn-mini" onclick="copyText(activeKodeOrder, 'Kode order disalin')">Salin</button>
+          </span>
+        </div>
+        <div class="row"><span>Nama</span><span id="s3Nama">-</span></div>
+        <div class="row"><span>Paket</span><span id="s3Paket">-</span></div>
+        <div class="row"><span>Total Bayar</span><span id="s3Total">-</span></div>
+        <div class="row hide" id="s3CatatanRow"><span>Catatan Admin</span><span id="s3Catatan">-</span></div>
+      </div>
+
+      <div class="key-box" id="s3KeyBox">
+        <div class="sub" style="margin-bottom:4px;color:#86efac;">KEY AKTIF ANDA</div>
+        <div class="key-val" id="s3KeyVal">-</div>
+        <button class="btn-mini" style="margin-top:8px;" onclick="copyText(document.getElementById('s3KeyVal').textContent, 'Key disalin')">Salin Key</button>
+      </div>
+
+      <button class="btn" id="btnRefresh" style="margin-top:12px;" onclick="refreshOrder(activeKodeOrder, true)">&#8635; Refresh Status</button>
+      <button class="btn-ghost" onclick="resetOrder()">Buat Pesanan Baru</button>
+    </div>
+
+    <!-- TAB CEK STATUS -->
+    <div class="card hide" id="tabCekPanel">
+      <div class="sec-head">
+        <div class="sec-title">Cek Status Pesanan</div>
+        <span class="sec-pill">Realtime</span>
+      </div>
+      <label>Kode Order</label>
+      <input id="cekInput" type="text" placeholder="Contoh: KEY-482190" />
+      <div class="err-msg" id="cekErr"></div>
+      <button class="btn" id="btnCek" onclick="cekManual()">Cek Status</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SUPABASE_URL = "https://rjiyfdllgmwbrcdpwydd.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_fPO3MmJEPo-uww8NnP1BSA_gVxm1ojd";
+    // GANTI DENGAN URL GAMBAR QRIS LU (ikut tersimpan ke kolom qris_url di permintaan_key)
+    const QRIS_URL = "https://example.com/qris-kamu.png";
+
+    let selectedPkg = { label: "6 jam", jam: 6, harga: 6000 };
+    let currentOrder = null;
+    let activeKodeOrder = "";
+
+    const fmtRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function copyText(val, msg) {
+      if (!val) return;
+      navigator.clipboard?.writeText(String(val)).then(() => showToast(msg));
+    }
+
+    function switchTab(tab) {
+      const isBeli = tab === "beli";
+      document.getElementById("tabBeli").classList.toggle("active", isBeli);
+      document.getElementById("tabCek").classList.toggle("active", !isBeli);
+      document.getElementById("tabCekPanel").classList.toggle("hide", isBeli);
+
+      if (!isBeli) {
+        document.getElementById("step1").classList.add("hide");
+        document.getElementById("step2").classList.add("hide");
+        document.getElementById("step3").classList.add("hide");
+      } else {
+        document.getElementById("step1").classList.toggle("hide", Boolean(currentOrder || activeKodeOrder));
+        document.getElementById("step2").classList.toggle("hide", !currentOrder);
+        document.getElementById("step3").classList.toggle("hide", !activeKodeOrder || Boolean(currentOrder));
+      }
+    }
+
+    function pickPkg(el) {
+      document.querySelectorAll(".pkg").forEach(p => p.classList.remove("active"));
+      el.classList.add("active");
+      selectedPkg = {
+        label: el.dataset.label,
+        jam: Number(el.dataset.jam),
+        harga: Number(el.dataset.harga)
+      };
+    }
+
+    function goStep2() {
+      const namaEl = document.getElementById("namaInput");
+      const waEl = document.getElementById("waInput");
+      const errEl = document.getElementById("formErr");
+      const nama = namaEl.value.trim();
+      const waRaw = waEl.value.trim();
+      const waDigits = waRaw.replace(/\D/g, "");
+
+      namaEl.classList.remove("err");
+      waEl.classList.remove("err");
+      errEl.textContent = "";
+
+      if (!nama) {
+        namaEl.classList.add("err");
+        errEl.textContent = "Nama / panggilan wajib diisi.";
+        return;
+      }
+      if (waRaw && waDigits.length < 8) {
+        waEl.classList.add("err");
+        errEl.textContent = "Nomor WA opsional, tapi jika diisi minimal 8 digit angka.";
+        return;
+      }
+
+      const unik = Math.floor(Math.random() * 899) + 101;
+      const kodeOrder = "KEY-" + Math.floor(100000 + Math.random() * 900000);
+      currentOrder = {
+        kode_order: kodeOrder,
+        nama_pembeli: nama,
+        kontak_wa: waDigits || null,
+        durasi_label: selectedPkg.label,
+        durasi_jam: selectedPkg.jam,
+        nominal: selectedPkg.harga,
+        kode_unik: unik,
+        total_bayar: selectedPkg.harga + unik,
+        qris_url: QRIS_URL,
+        status: "pending"
+      };
+
+      document.getElementById("qrisImg").src = QRIS_URL;
+      document.getElementById("s2Kode").textContent = currentOrder.kode_order;
+      document.getElementById("s2Nama").textContent = currentOrder.nama_pembeli;
+      document.getElementById("s2Wa").textContent = currentOrder.kontak_wa || "-";
+      document.getElementById("s2Paket").textContent = `${currentOrder.durasi_label} (${currentOrder.durasi_jam} jam)`;
+      document.getElementById("s2Harga").textContent = fmtRp(currentOrder.nominal);
+      document.getElementById("s2Unik").textContent = fmtRp(currentOrder.kode_unik);
+      document.getElementById("s2Total").textContent = fmtRp(currentOrder.total_bayar);
+      document.getElementById("step2Err").textContent = "";
+
+      document.getElementById("step1").classList.add("hide");
+      document.getElementById("step2").classList.remove("hide");
+    }
+
+    function backStep1() {
+      currentOrder = null;
+      document.getElementById("step2").classList.add("hide");
+      document.getElementById("step1").classList.remove("hide");
+    }
+
+    async function submitOrder() {
+      if (!currentOrder) return;
+      const btn = document.getElementById("btnSubmitOrder");
+      const errEl = document.getElementById("step2Err");
+      errEl.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "Mengirim...";
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/permintaan_key`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+            "Prefer": "return=representation"
+          },
+          body: JSON.stringify([currentOrder])
+        });
+        if (!res.ok) throw new Error(await res.text());
+        const rows = await res.json();
+        const saved = rows[0] || currentOrder;
+
+        activeKodeOrder = saved.kode_order;
+        currentOrder = null;
+        renderStep3(saved);
+        document.getElementById("step2").classList.add("hide");
+        document.getElementById("step3").classList.remove("hide");
+        showToast("Permintaan terkirim, menunggu admin");
+      } catch (e) {
+        errEl.textContent = "Gagal mengirim order: " + e.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sudah Bayar / Request Key";
+      }
+    }
+
+    function renderStep3(row) {
+      const badge = document.getElementById("s3Badge");
+      const st = (row.status || "pending").toLowerCase();
+      badge.className = "badge " + (st === "selesai" ? "b-selesai" : st === "ditolak" ? "b-ditolak" : "b-pending");
+      badge.textContent = st.toUpperCase();
+
+      document.getElementById("s3Kode").textContent = row.kode_order;
+      document.getElementById("s3Nama").textContent = row.nama_pembeli || "-";
+      document.getElementById("s3Paket").textContent = row.durasi_label || "-";
+      document.getElementById("s3Total").textContent = fmtRp(row.total_bayar);
+
+      const catRow = document.getElementById("s3CatatanRow");
+      if (row.catatan_admin) {
+        catRow.classList.remove("hide");
+        document.getElementById("s3Catatan").textContent = row.catatan_admin;
+      } else {
+        catRow.classList.add("hide");
+      }
+
+      const keyBox = document.getElementById("s3KeyBox");
+      if (st === "selesai" && row.kode_key_dihasilkan) {
+        keyBox.style.display = "block";
+        document.getElementById("s3KeyVal").textContent = row.kode_key_dihasilkan;
+      } else {
+        keyBox.style.display = "none";
+      }
+    }
+
+    async function refreshOrder(kode, showMsg = false) {
+      if (!kode) return null;
+      const btn = document.getElementById("btnRefresh");
+      const prev = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Mengecek...";
+
+      try {
+        const url = `${SUPABASE_URL}/rest/v1/permintaan_key?kode_order=eq.${encodeURIComponent(kode)}&select=*`;
+        const res = await fetch(url, {
+          headers: {
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
+          }
+        });
+        if (!res.ok) throw new Error(await res.text());
+        const rows = await res.json();
+        if (!rows.length) {
+          if (showMsg) showToast("Kode order tidak ditemukan");
+          return null;
+        }
+        activeKodeOrder = rows[0].kode_order;
+        renderStep3(rows[0]);
+        if (showMsg) {
+          if (rows[0].status === "pending") showToast("Belum diproses admin");
+          else if (rows[0].status === "selesai") showToast("Key sudah tersedia!");
+          else showToast("Status: " + rows[0].status);
+        }
+        return rows[0];
+      } catch (e) {
+        if (showMsg) showToast("Gagal cek status");
+        return null;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prev;
+      }
+    }
+
+    async function cekManual() {
+      const kode = document.getElementById("cekInput").value.trim().toUpperCase();
+      const errEl = document.getElementById("cekErr");
+      errEl.textContent = "";
+      if (!kode) {
+        errEl.textContent = "Masukkan kode order terlebih dahulu.";
+        return;
+      }
+      const row = await refreshOrder(kode, true);
+      if (!row) {
+        errEl.textContent = "Kode order tidak ditemukan.";
+        return;
+      }
+      document.getElementById("tabBeli").classList.add("active");
+      document.getElementById("tabCek").classList.remove("active");
+      document.getElementById("tabCekPanel").classList.add("hide");
+      document.getElementById("step3").classList.remove("hide");
+    }
+
+    function resetOrder() {
+      currentOrder = null;
+      activeKodeOrder = "";
+      document.getElementById("namaInput").value = "";
+      document.getElementById("waInput").value = "";
+      document.getElementById("step3").classList.add("hide");
+      document.getElementById("step1").classList.remove("hide");
+    }
+  </script>
+</body>
+</html>
